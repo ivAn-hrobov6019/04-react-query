@@ -51,14 +51,16 @@ export default function MovieModal({ movie, onClose }: MovieModalProps) {
         ) : (
           <div className={css.noImage}>No Image</div>
         )}
-        <h2 className={css.title}>{movie.title}</h2>
-        <p className={css.overview}>{movie.overview}</p>
-        <p>
-          <strong>Release date:</strong> {movie.release_date}
-        </p>
-        <p>
-          <strong>Rating:</strong> {movie.vote_average.toFixed(1)}
-        </p>
+        <div className={css.content}>
+          <h2>{movie.title}</h2>
+          <p>{movie.overview}</p>
+          <p>
+            <strong>Release date:</strong> {movie.release_date}
+          </p>
+          <p>
+            <strong>Rating:</strong> {movie.vote_average.toFixed(1)}
+          </p>
+        </div>
       </div>
     </div>,
     document.body,

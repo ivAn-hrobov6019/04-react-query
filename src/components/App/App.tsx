@@ -1,8 +1,8 @@
+import { useState, useEffect } from "react";
+import { useQuery, keepPreviousData } from "@tanstack/react-query";
 import ReactPaginateModule from "react-paginate";
 import type { ReactPaginateProps } from "react-paginate";
 import type { ComponentType } from "react";
-import { useState } from "react";
-import { useQuery, keepPreviousData } from "@tanstack/react-query";
 import toast, { Toaster } from "react-hot-toast";
 import SearchBar from "../SearchBar/SearchBar";
 import MovieGrid from "../MovieGrid/MovieGrid";
@@ -33,6 +33,15 @@ export default function App() {
     placeholderData: keepPreviousData,
   });
 
+  const movies = data?.results ?? [];
+  const totalPages = data?.total_pages ?? 0;
+
+  useEffect(() => {
+    if (isSuccess && movies.length === 0) {
+      toast.error("No movies found for your request.");
+    }
+  }, [isSuccess, movies.length]);
+
   const handleSearch = (newQuery: string) => {
     setQuery(newQuery);
     setPage(1);
@@ -45,13 +54,6 @@ export default function App() {
   const handleCloseModal = () => {
     setSelectedMovie(null);
   };
-
-  const movies = data?.results ?? [];
-  const totalPages = data?.total_pages ?? 0;
-
-  if (isSuccess && movies.length === 0) {
-    toast.error("No movies found for your request.");
-  }
 
   return (
     <div className={css.app}>

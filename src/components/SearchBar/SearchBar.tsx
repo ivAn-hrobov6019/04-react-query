@@ -1,5 +1,3 @@
-import { useState } from "react";
-import type { FormEvent } from "react";
 import toast from "react-hot-toast";
 import css from "./SearchBar.module.css";
 
@@ -8,19 +6,15 @@ interface SearchBarProps {
 }
 
 export default function SearchBar({ onSubmit }: SearchBarProps) {
-  const [value, setValue] = useState("");
+  const handleAction = (formData: FormData) => {
+    const query = String(formData.get("query") ?? "").trim();
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const trimmed = value.trim();
-
-    if (trimmed === "") {
+    if (query === "") {
       toast.error("Please enter your search query.");
       return;
     }
 
-    onSubmit(trimmed);
-    setValue("");
+    onSubmit(query);
   };
 
   return (
@@ -33,13 +27,11 @@ export default function SearchBar({ onSubmit }: SearchBarProps) {
       >
         Powered by TMDB
       </a>
-      <form className={css.form} onSubmit={handleSubmit}>
+      <form className={css.form} action={handleAction}>
         <input
           type="text"
           name="query"
           className={css.input}
-          value={value}
-          onChange={(event) => setValue(event.target.value)}
           placeholder="Search movies..."
           autoComplete="off"
         />
