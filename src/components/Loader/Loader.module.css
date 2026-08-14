@@ -1,0 +1,10 @@
+.wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 24px;
+}
+
+.text {
+  font-size: 18px;
+  color: #555;
+}
