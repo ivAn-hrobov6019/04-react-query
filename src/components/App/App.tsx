@@ -61,22 +61,24 @@ export default function App() {
       {isLoading && <Loader />}
       {isError && <ErrorMessage />}
 
-      {isSuccess && movies.length > 0 && (
-        <MovieGrid movies={movies} onSelect={handleSelectMovie} />
-      )}
-
       {totalPages > 1 && (
         <ReactPaginate
           pageCount={totalPages}
           pageRangeDisplayed={5}
           marginPagesDisplayed={1}
-          onPageChange={({ selected }) => setPage(selected + 1)}
+          onPageChange={(selectedItem: { selected: number }) =>
+            setPage(selectedItem.selected + 1)
+          }
           forcePage={page - 1}
           containerClassName={css.pagination}
           activeClassName={css.active}
           nextLabel="→"
           previousLabel="←"
         />
+      )}
+
+      {isSuccess && movies.length > 0 && (
+        <MovieGrid movies={movies} onSelect={handleSelectMovie} />
       )}
 
       {selectedMovie && (

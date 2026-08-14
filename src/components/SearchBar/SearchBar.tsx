@@ -25,6 +25,14 @@ export default function SearchBar({ onSubmit }: SearchBarProps) {
 
   return (
     <header className={css.header}>
+      <a
+        className={css.link}
+        href="https://www.themoviedb.org/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Powered by TMDB
+      </a>
       <form className={css.form} onSubmit={handleSubmit}>
         <input
           type="text"
